@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="saturn.svg"><title>Inkflip — Dark mode for PDFs</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="writer.js"></script><script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header>
+<a class="logo" href="./"><svg viewBox="0 0 40 40" width="37" aria-hidden="true"><path d="M20 2A18 18 0 1 0 38 21A15 15 0 0 1 20 2"/><path fill="#ed5b2c" d="M31 0Q32 9 40 10Q32 11 31 20Q30 11 22 10Q30 9 31 0"/></svg>Inkflip</a>
+<nav><button id="help"><img src="circle-help.svg" alt="">How it works</button><a href="https://github.com/ice-009/inkflip" target="_blank" rel="noopener"><svg width="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .4a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6V21c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.9 2.8 1.4 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6a4.6 4.6 0 0 1 1.3-3.2c-.2-.3-.6-1.6.1-3.3 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.9 18.3 5.2 18.3 5.2c.7 1.7.3 3 .1 3.3a4.6 4.6 0 0 1 1.3 3.2c0 4.7-2.8 5.7-5.5 6 .5.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .4"/></svg>GitHub</a></nav>
+</header>
+<main>
+<section id="home">
+<h1>PDFs, <em>after dark.</em></h1>
+<p class="intro">Turn white pages black and text white, while keeping images in color.</p>
+<div class="workspace">
+<div id="drop">
+<div class="paper"><b>PDF</b></div>
+<h2>Drop your PDF here</h2>
+<p>or choose a file from your device</p>
+<input type="file" id="file" accept=".pdf,application/pdf" hidden>
+<button class="primary" id="choose"><img src="upload.svg" alt="">Choose PDF</button>
+<div class="privacy"><img src="lock-keyhole.svg" alt="">Your file stays on this device</div>
+</div>
+<div class="sample" id="sample">
+<div class="sheet" id="light">
+<small>ASTRONOMY &nbsp; / &nbsp; THE SOLAR SYSTEM</small>
+<h3>The rings of Saturn</h3>
+<p>Saturn’s rings are made of countless pieces of ice and rock, each orbiting the planet at its own speed.</p>
+<img class="saturn" src="saturn.svg" alt="">
+<p>From a distance, the rings appear solid. Up close, they form a vast collection of particles ranging from tiny grains of dust to chunks as large as mountains.</p>
+</div>
+<div class="divider"><img src="chevrons-left-right.svg" alt=""></div>
+<input id="compare" type="range" min="0" max="100" value="50" aria-label="Compare light and dark pages">
+</div>
+</div>
+</section>
+<section hidden id="editor">
+<div class="bar"><strong id="filename"></strong><button id="close"><img src="x.svg" alt="">Change file</button></div>
+<div class="editing">
+<div><div class="bar pager"><button id="prev" aria-label="Previous page">‹</button><label>Page <input id="page" type="number" min="1"> of <span id="count"></span></label><button id="next" aria-label="Next page">›</button></div>
+<div id="stage"><canvas id="preview"></canvas><div id="box" hidden></div></div></div>
+<aside>
+<h2>Reading copy</h2>
+<label for="mode">Color treatment</label>
+<select id="mode"><option value="smart">Keep images & colors</option><option value="scan">Convert scans, keep colors</option><option value="all">Invert all colors</option></select>
+<p id="hint"></p>
+<label><input type="checkbox" id="original"> Show original preview</label>
+<hr>
+<h4>Protect a figure</h4>
+<p>Drag a rectangle over a chart or photo to keep its original appearance on this page.</p>
+<button id="protect">Draw rectangle</button><button id="undo"><img src="undo-2.svg" alt="">Undo</button>
+<p id="regions"></p><hr>
+<p>Exports an image-based PDF. Text selection, search, forms and links won’t carry over.</p>
+<button class="primary" id="save"><img src="download.svg" alt="">Convert PDF</button>
+<a class="primary" id="download" hidden>Download PDF</a>
+<button id="cancel" hidden>Cancel</button>
+</aside></div></section>
+<p role="status" id="status"></p>
+</main>
+<dialog><button id="dismiss" aria-label="Close"><img src="x.svg" alt=""></button><h2>How it works</h2>
+<p>Choose a PDF from Files or drag it here. Inkflip processes each page in your browser.</p>
+<p>Black and white swap places. Colored ink keeps its hue and dark tones brighten. Embedded pictures stay in their original colors unless they cover most of a page.</p>
+<p>Check the preview. For scans, choose “Convert scans, keep colors”. Draw rectangles over figures to preserve the paper behind them too.</p>
+<p>Convert, then download your reading copy. On iPad, use Share → Save to Files or Books. Keep the original for searchable text and links.</p></dialog>
+</body></html>

@@ -1,0 +1,22 @@
+{
+  "name": "inkflip",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "npm run build && node test.mjs",
+    "build": "node build.mjs",
+    "start": "npm run build && python3 -m http.server 8080 --directory dist"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "lucide-static": "^1.96.0",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^4.10.38"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  },
+  "license": "MIT"
+}
