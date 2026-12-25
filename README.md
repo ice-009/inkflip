@@ -1,5 +1,7 @@
 # Inkflip
 
+[Open Inkflip](https://inkflip-gamma.vercel.app)
+
 Make a dark reading copy of a PDF for iPad or desktop. All conversion happens in the browser. Files, fonts and the PDF worker use local browser resources. No document upload, analytics or API key is required.
 
 ## Reading on iPad

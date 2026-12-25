@@ -70,3 +70,66 @@ hr{border:0;border-top:1px solid #ddd;margin:20px 0}
 .saturn{height:158px}
 @media(max-width:1020px){.sheet{padding:26px 7%}.saturn{height:145px}.sheet p{font-size:15px}}
 @media(max-width:430px){.sample{height:460px}.sheet small{letter-spacing:1px}}
+
+/* Touch controls and tablet layout */
+html{-webkit-text-size-adjust:100%}
+.mobile{display:none}
+button,a,select{touch-action:manipulation}
+.tools,.actions{display:flex;gap:8px;align-items:center}
+.actions{margin-top:16px}
+.actions .primary{margin:0;flex:1}
+.tools button,.actions button:not(.primary){margin:0!important;min-height:46px;white-space:nowrap}
+#stage.drawing{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline:3px solid #ed5b2c}
+#stage{scroll-margin-block:12px}
+.pager button{width:46px;height:46px;font-size:24px}
+#close,nav a,nav button{min-height:44px}
+#original{width:20px;height:20px;vertical-align:middle;margin:0 6px 0 0}
+#mode{width:100%;height:48px;background:white;color:inherit}
+.editing>*{min-width:0}
+@media(pointer:coarse),(max-width:700px){
+  .desktop{display:none}.mobile{display:inline}
+  #drop{border-style:solid;border-width:1px}
+  #choose{width:min(80%,270px)}
+}
+@media(min-width:740px) and (max-width:1024px){
+  main{width:94%}
+  .editing,.workspace{max-width:none;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .editing{grid-template-columns:minmax(0,1fr) 310px}
+  .editing aside{padding:18px}
+  .tools button,.actions button:not(.primary){padding:9px 12px!important}
+  .actions .primary{padding:15px 8px}
+  #drop,.sample{height:440px}
+  .sheet{padding:24px 7%}
+  .sheet small{letter-spacing:1px}
+  .saturn{height:140px}
+  .sheet p{font-size:15px}
+  h1{font-size:84px;margin-top:52px}
+}
+@media(max-width:739px){
+  #editor{margin-top:12px}
+  .editing{margin-top:6px;gap:16px}
+  .editing aside{padding:18px}
+  .pager{margin-bottom:12px}
+  #filename{max-width:50%}
+  .tools button,.actions button:not(.primary){padding:10px!important;font-size:14px}
+  .actions .primary{padding:15px 6px;font-size:16px}
+  .actions{position:static;background:white;padding:10px 0 max(10px,env(safe-area-inset-bottom))}
+  aside label,h4{margin-top:14px}
+  aside p{font-size:15px}
+  .sheet{padding:24px 7%}
+  #drop{height:320px}
+  h1{font-size:clamp(48px,15vw,78px);margin:32px 0 12px}
+  .intro{font-size:16px;margin:auto;max-width:355px}
+  .workspace{margin-top:24px}
+  .privacy{bottom:18px}
+  .paper{scale:.85;margin-bottom:14px}
+  h2{font-size:24px}
+  #drop p{margin:6px 0}
+  #choose{margin-top:14px}
+}
+@media(max-width:375px){
+  nav{gap:9px}nav a{font-size:0;gap:0;border:none;padding:8px}
+  .sample{height:480px}
+  .tools,.actions{flex-wrap:wrap}
+  .sheet small{font-size:9px}
+}

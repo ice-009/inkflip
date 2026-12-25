@@ -7,11 +7,14 @@ const server=spawn('python3',['-m','http.server','8713','--bind','127.0.0.1','--
 let browser
 try{
   browser=process.env.WEBKIT?await webkit.launch():await chromium.launch({channel:'chromium'})
-  const p=await browser.newPage({viewport:{width:820,height:1180},hasTouch:true})
+  const p=await browser.newPage({viewport:{width:+process.env.WIDTH||820,height:+process.env.HEIGHT||1000},hasTouch:true,isMobile:true})
   p.setDefaultTimeout(10000)
   p.on('pageerror',console.error)
   p.on('console',m=>console.log(m.text()))
-  await p.goto('http://127.0.0.1:8713/')
+  await p.goto(process.env.SITE||'http://127.0.0.1:8713/')
+  const checkWidth=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  await checkWidth()
+  if(process.env.SHOTS)await p.screenshot({path:'/tmp/home'+process.env.WIDTH+'.png',fullPage:true})
   const pdf=await PDFDocument.create()
   const png=await p.evaluate(()=>{
     const c=document.createElement('canvas')
@@ -34,20 +37,30 @@ try{
   const colors=()=>p.evaluate(()=>[[10,10],[30,130],[70,170],[250,170]].map(([x,y])=>[...document.querySelector('#preview').getContext('2d').getImageData(x*2.5,y*2.5,1,1).data].slice(0,3)))
   const black=[0,0,0],white=[255,255,255],navy=[0,0,128]
   assert.deepEqual(await colors(),[black,white,navy,white])
-  await p.click('#protect')
+  await checkWidth()
+  if(process.env.SHOTS)await p.screenshot({path:'/tmp/edit'+process.env.WIDTH+'.png',fullPage:true})
+  await p.tap('#protect')
   const r=await p.locator('#stage').boundingBox()
+  if(!process.env.WEBKIT){
+    const client=await p.context().newCDPSession(p)
+    const touch=(type,x,y)=>client.send('Input.dispatchTouchEvent',{type,touchPoints:x?[{x:r.x+r.width*x,y:r.y+r.height*y}]:[]})
+    await touch('touchStart',.45,.2)
+    await touch('touchMove',.8,.5)
+    await touch('touchEnd')
+  }else{
   await p.mouse.move(r.x+r.width*.45,r.y+r.height*.2)
   await p.mouse.down()
   await p.mouse.move(r.x+r.width*.8,r.y+r.height*.5)
   await p.mouse.up()
+  }
   await p.waitForSelector('#undo:enabled')
   assert.deepEqual(await colors(),[black,white,navy,black])
-  await p.click('#next')
+  await p.tap('#next')
   await p.waitForSelector('#prev:enabled')
   assert.deepEqual((await colors())[0],black)
-  await p.click('#save')
+  await p.tap('#save')
   const pending=p.waitForEvent('download')
-  await p.click('#download')
+  await p.tap('#download')
   const result=await pending
   assert.equal(result.suggestedFilename(),'sample-dark.pdf')
   const bytes=await readFile(await result.path())

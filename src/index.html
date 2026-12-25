@@ -18,8 +18,8 @@
 <div class="workspace">
 <div id="drop">
 <div class="paper"><b>PDF</b></div>
-<h2>Drop your PDF here</h2>
-<p>or choose a file from your device</p>
+<h2><span class="desktop">Drop your PDF here</span><span class="mobile">Choose a PDF to start</span></h2>
+<p><span class="desktop">or choose a file from your device</span><span class="mobile">Preview each page before saving</span></p>
 <input type="file" id="file" accept=".pdf,application/pdf" hidden>
 <button class="primary" id="choose"><img src="upload.svg" alt="">Choose PDF</button>
 <div class="privacy"><img src="lock-keyhole.svg" alt="">Your file stays on this device</div>
@@ -51,12 +51,12 @@
 <hr>
 <h4>Protect a figure</h4>
 <p>Drag a rectangle over a chart or photo to keep its original appearance on this page.</p>
-<button id="protect">Draw rectangle</button><button id="undo"><img src="undo-2.svg" alt="">Undo</button>
+<div class="tools"><button id="protect">Draw rectangle</button><button id="undo"><img src="undo-2.svg" alt="">Undo</button></div>
 <p id="regions"></p><hr>
 <p>Exports an image-based PDF. Text selection, search, forms and links won’t carry over.</p>
-<button class="primary" id="save"><img src="download.svg" alt="">Convert PDF</button>
+<div class="actions"><button class="primary" id="save"><img src="download.svg" alt="">Convert PDF</button>
 <a class="primary" id="download" hidden>Download PDF</a>
-<button id="cancel" hidden>Cancel</button>
+<button id="share" hidden>Share</button><button id="cancel" hidden>Cancel</button></div>
 </aside></div></section>
 <p role="status" id="status"></p>
 </main>

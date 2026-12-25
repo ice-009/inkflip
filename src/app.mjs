@@ -14,12 +14,14 @@ for(const name of ['dragover','dragleave','drop'])$('drop').addEventListener(nam
   $('drop').classList.toggle('over',name==='dragover')
   if(name==='drop')openFile(e.dataTransfer.files[0])
 })
-let pdf, number=1, busy=false, cancelled=false, url, start
+let pdf, number=1, busy=false, cancelled=false, url, start, resultFile
 const areas=new Map()
 const status=message=>$('status').textContent=message
 const invalidate=()=>{
   if(url)URL.revokeObjectURL(url)
   url=null
+  resultFile=null
+  $('share').hidden=true
   $('download').hidden=true
   $('save').hidden=false
 }
@@ -214,12 +216,19 @@ $('save').onclick=async()=>{
     }
     const bytes=await out.save()
     if(cancelled)return
-    url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}))
-    $('download').href=url
     $('download').download=$('filename').textContent.replace(/\.pdf$/i,'')+'-dark.pdf'
+    resultFile=new File([bytes],$('download').download,{type:'application/pdf'})
+    url=URL.createObjectURL(resultFile)
+    $('download').href=url
     $('download').hidden=false
+    $('share').hidden=!navigator.canShare?.({files:[resultFile]})
     $('save').hidden=true
     status('')
   }catch(e){status('Conversion failed. Try fewer pages or a smaller PDF.');console.error(e)}
   finally{lock(false);$('cancel').hidden=true;$('save').textContent='Convert PDF'}
+}
+
+$('share').onclick=async()=>{
+  try{await navigator.share({files:[resultFile]})}
+  catch(error){if(error.name!=='AbortError')status('Sharing unavailable. Use Download PDF instead.')}
 }
